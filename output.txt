@@ -1,0 +1,13 @@
+
+===== Student Management =====
+1. Add Student
+2. Display Students
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Reverse List
+7. Exit
+Enter your choice (1-7): Traceback (most recent call last):
+  File "C:\Users\Student\PyCharmMiscProject\StudentManagement.py", line 13, in <module>
+    choice = int(input("Enter your choice (1-7): "))
+ValueError: invalid literal for int() with base 10: ''

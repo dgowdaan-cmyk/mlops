@@ -1,0 +1,280 @@
+<html>
+<head>
+<title>StudentDbConnection.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #6aab73;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #bcbec4;}
+.s4 { color: #2aacb8;}
+.s5 { color: #5f826b; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+StudentDbConnection.py</font>
+</center></td></tr></table>
+<pre><span class="s0">&quot;C:\Program Files\MySQL\MySQL Server 8.0</span><span class="s1">\b</span><span class="s0">in\mysql.exe&quot; </span><span class="s3">-</span><span class="s2">u root </span><span class="s3">-</span><span class="s2">p mydb</span>
+
+<span class="s2">INSERT INTO employees </span><span class="s3">(</span><span class="s2">name</span><span class="s3">, </span><span class="s2">salary</span><span class="s3">, </span><span class="s2">department</span><span class="s3">) </span><span class="s2">VALUES</span>
+<span class="s3">(</span><span class="s0">'Aksh'</span><span class="s3">, </span><span class="s4">45000</span><span class="s3">, </span><span class="s0">'IT'</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Priya'</span><span class="s3">, </span><span class="s4">52000</span><span class="s3">, </span><span class="s0">'HR'</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Ravi'</span><span class="s3">, </span><span class="s4">38000</span><span class="s3">, </span><span class="s0">'Sales'</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Meera'</span><span class="s3">, </span><span class="s4">61000</span><span class="s3">, </span><span class="s0">'Finance'</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Karan'</span><span class="s3">, </span><span class="s4">49500</span><span class="s3">, </span><span class="s0">'Marketing'</span><span class="s3">)</span><span class="s2">;</span>
+
+<span class="s2">INSERT INTO students </span><span class="s3">(</span><span class="s2">name</span><span class="s3">, </span><span class="s2">course</span><span class="s3">, </span><span class="s2">marks</span><span class="s3">) </span><span class="s2">VALUES</span>
+<span class="s3">(</span><span class="s0">'Ask'</span><span class="s3">, </span><span class="s0">'CSE'</span><span class="s3">, </span><span class="s4">88.50</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Priya'</span><span class="s3">, </span><span class="s0">'ECE'</span><span class="s3">, </span><span class="s4">76.00</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Ravi'</span><span class="s3">, </span><span class="s0">'Mechanical'</span><span class="s3">, </span><span class="s4">65.25</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Meera'</span><span class="s3">, </span><span class="s0">'IT'</span><span class="s3">, </span><span class="s4">91.00</span><span class="s3">),</span>
+<span class="s3">(</span><span class="s0">'Karan'</span><span class="s3">, </span><span class="s0">'Civil'</span><span class="s3">, </span><span class="s4">72.75</span><span class="s3">)</span><span class="s2">;</span>
+
+
+<span class="s2">SELECT </span><span class="s3">* </span><span class="s2">FROM employees;</span>
+<span class="s2">SELECT </span><span class="s3">* </span><span class="s2">FROM students;</span>
+
+<span class="s1">from </span><span class="s2">StudentDbConnection </span><span class="s1">import </span><span class="s2">get_connection</span>
+
+<span class="s1">while True</span><span class="s3">:</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;</span><span class="s1">\n</span><span class="s0">===== Student Management =====&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;1. Add Student&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;2. Display Students&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;3. Update Student&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;4. Delete Student&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;5. Search Student&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;6. Reverse List&quot;</span><span class="s3">)</span>
+    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;7. Exit&quot;</span><span class="s3">)</span>
+
+    <span class="s2">choice </span><span class="s3">= </span><span class="s2">int</span><span class="s3">(</span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter your choice (1-7): &quot;</span><span class="s3">))</span>
+
+    <span class="s2">match choice</span><span class="s3">:</span>
+
+        <span class="s2">case </span><span class="s4">1</span><span class="s3">:</span>
+            <span class="s2">name </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student name: &quot;</span><span class="s3">)</span>
+            <span class="s2">course </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student course: &quot;</span><span class="s3">)</span>
+            <span class="s2">marks </span><span class="s3">= </span><span class="s2">float</span><span class="s3">(</span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student marks: &quot;</span><span class="s3">))</span>
+
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span>
+                    <span class="s0">&quot;INSERT INTO students (name, course, marks) VALUES (%s, %s, %s)&quot;</span><span class="s3">,</span>
+                    <span class="s3">(</span><span class="s2">name</span><span class="s3">, </span><span class="s2">course</span><span class="s3">, </span><span class="s2">marks</span><span class="s3">)</span>
+                <span class="s3">)</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">commit</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student added successfully.&quot;</span><span class="s3">)</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database. Student not added.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">2</span><span class="s3">:</span>
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">(</span><span class="s2">dictionary</span><span class="s3">=</span><span class="s1">True</span><span class="s3">)</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;SELECT * FROM students&quot;</span><span class="s3">)</span>
+                <span class="s2">rows </span><span class="s3">= </span><span class="s2">cursor</span><span class="s3">.</span><span class="s2">fetchall</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+
+                <span class="s1">if </span><span class="s2">len</span><span class="s3">(</span><span class="s2">rows</span><span class="s3">) == </span><span class="s4">0</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;No students found.&quot;</span><span class="s3">)</span>
+                <span class="s1">else</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;</span><span class="s1">\n</span><span class="s0">Student List:&quot;</span><span class="s3">)</span>
+                    <span class="s1">for </span><span class="s2">stu </span><span class="s1">in </span><span class="s2">rows</span><span class="s3">:</span>
+                        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;----------------&quot;</span><span class="s3">)</span>
+                        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Name:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;name&quot;</span><span class="s3">])</span>
+                        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Course:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;course&quot;</span><span class="s3">])</span>
+                        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Marks:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;marks&quot;</span><span class="s3">])</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">3</span><span class="s3">:</span>
+            <span class="s2">old_name </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student name to update: &quot;</span><span class="s3">)</span>
+
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;SELECT * FROM students WHERE name = %s&quot;</span><span class="s3">, (</span><span class="s2">old_name</span><span class="s3">,))</span>
+                <span class="s2">result </span><span class="s3">= </span><span class="s2">cursor</span><span class="s3">.</span><span class="s2">fetchone</span><span class="s3">()</span>
+
+                <span class="s1">if </span><span class="s2">result</span><span class="s3">:</span>
+                    <span class="s2">new_name </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter new name: &quot;</span><span class="s3">)</span>
+                    <span class="s2">new_course </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter new course: &quot;</span><span class="s3">)</span>
+                    <span class="s2">new_marks </span><span class="s3">= </span><span class="s2">float</span><span class="s3">(</span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter new marks: &quot;</span><span class="s3">))</span>
+
+                    <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span>
+                        <span class="s0">&quot;UPDATE students SET name = %s, course = %s, marks = %s WHERE name = %s&quot;</span><span class="s3">,</span>
+                        <span class="s3">(</span><span class="s2">new_name</span><span class="s3">, </span><span class="s2">new_course</span><span class="s3">, </span><span class="s2">new_marks</span><span class="s3">, </span><span class="s2">old_name</span><span class="s3">)</span>
+                    <span class="s3">)</span>
+                    <span class="s2">conn</span><span class="s3">.</span><span class="s2">commit</span><span class="s3">()</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student updated successfully.&quot;</span><span class="s3">)</span>
+                <span class="s1">else</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student not found.&quot;</span><span class="s3">)</span>
+
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">4</span><span class="s3">:</span>
+            <span class="s2">name </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student name to delete: &quot;</span><span class="s3">)</span>
+
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;SELECT * FROM students WHERE name = %s&quot;</span><span class="s3">, (</span><span class="s2">name</span><span class="s3">,))</span>
+                <span class="s2">result </span><span class="s3">= </span><span class="s2">cursor</span><span class="s3">.</span><span class="s2">fetchone</span><span class="s3">()</span>
+
+                <span class="s1">if </span><span class="s2">result</span><span class="s3">:</span>
+                    <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;DELETE FROM students WHERE name = %s&quot;</span><span class="s3">, (</span><span class="s2">name</span><span class="s3">,))</span>
+                    <span class="s2">conn</span><span class="s3">.</span><span class="s2">commit</span><span class="s3">()</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student deleted successfully.&quot;</span><span class="s3">)</span>
+                <span class="s1">else</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student not found.&quot;</span><span class="s3">)</span>
+
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">5</span><span class="s3">:</span>
+            <span class="s2">name </span><span class="s3">= </span><span class="s2">input</span><span class="s3">(</span><span class="s0">&quot;Enter student name to search: &quot;</span><span class="s3">)</span>
+
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">(</span><span class="s2">dictionary</span><span class="s3">=</span><span class="s1">True</span><span class="s3">)</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;SELECT * FROM students WHERE name = %s&quot;</span><span class="s3">, (</span><span class="s2">name</span><span class="s3">,))</span>
+                <span class="s2">stu </span><span class="s3">= </span><span class="s2">cursor</span><span class="s3">.</span><span class="s2">fetchone</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+
+                <span class="s1">if </span><span class="s2">stu</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;</span><span class="s1">\n</span><span class="s0">Student Found:&quot;</span><span class="s3">)</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Name:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;name&quot;</span><span class="s3">])</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Course:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;course&quot;</span><span class="s3">])</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Marks:&quot;</span><span class="s3">, </span><span class="s2">stu</span><span class="s3">[</span><span class="s0">&quot;marks&quot;</span><span class="s3">])</span>
+                <span class="s1">else</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Student not found.&quot;</span><span class="s3">)</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">6</span><span class="s3">:</span>
+            <span class="s2">conn </span><span class="s3">= </span><span class="s2">get_connection</span><span class="s3">()</span>
+            <span class="s1">if </span><span class="s2">conn</span><span class="s3">:</span>
+                <span class="s2">cursor </span><span class="s3">= </span><span class="s2">conn</span><span class="s3">.</span><span class="s2">cursor</span><span class="s3">(</span><span class="s2">dictionary</span><span class="s3">=</span><span class="s1">True</span><span class="s3">)</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">execute</span><span class="s3">(</span><span class="s0">&quot;SELECT * FROM students ORDER BY id DESC&quot;</span><span class="s3">)</span>
+                <span class="s2">rows </span><span class="s3">= </span><span class="s2">cursor</span><span class="s3">.</span><span class="s2">fetchall</span><span class="s3">()</span>
+                <span class="s2">cursor</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+                <span class="s2">conn</span><span class="s3">.</span><span class="s2">close</span><span class="s3">()</span>
+
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;</span><span class="s1">\n</span><span class="s0">Students in Reverse Order:&quot;</span><span class="s3">)</span>
+                <span class="s1">for </span><span class="s2">stu </span><span class="s1">in </span><span class="s2">rows</span><span class="s3">:</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;----------------&quot;</span><span class="s3">)</span>
+                    <span class="s2">print</span><span class="s3">(</span><span class="s2">stu</span><span class="s3">)</span>
+            <span class="s1">else</span><span class="s3">:</span>
+                <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Failed to connect to database.&quot;</span><span class="s3">)</span>
+
+        <span class="s2">case </span><span class="s4">7</span><span class="s3">:</span>
+            <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Exiting Student Management...&quot;</span><span class="s3">)</span>
+            <span class="s1">break</span>
+
+        <span class="s2">case _</span><span class="s3">:</span>
+            <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Invalid choice. Please enter a number between 1 and 7.&quot;</span><span class="s3">)</span>
+
+
+
+<span class="s1">import </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector</span>
+<span class="s1">from </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector </span><span class="s1">import </span><span class="s2">Error</span>
+
+
+<span class="s1">def </span><span class="s2">get_connection</span><span class="s3">():</span>
+    <span class="s5">&quot;&quot;&quot; 
+    Creates and returns a MySQL database connection for the Student module. 
+    Update host, user, password, and database as per your setup. 
+    &quot;&quot;&quot;</span>
+    <span class="s1">try</span><span class="s3">:</span>
+        <span class="s2">connection </span><span class="s3">= </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector</span><span class="s3">.</span><span class="s2">connect</span><span class="s3">(</span>
+            <span class="s2">host</span><span class="s3">=</span><span class="s0">&quot;localhost&quot;</span><span class="s3">,</span>
+            <span class="s2">user</span><span class="s3">=</span><span class="s0">&quot;root&quot;</span><span class="s3">,</span>
+            <span class="s2">password</span><span class="s3">=</span><span class="s0">&quot;Password123&quot;</span><span class="s3">,</span>
+            <span class="s2">database</span><span class="s3">=</span><span class="s0">&quot;mydb&quot;</span>
+        <span class="s3">)</span>
+        <span class="s1">if </span><span class="s2">connection</span><span class="s3">.</span><span class="s2">is_connected</span><span class="s3">():</span>
+            <span class="s1">return </span><span class="s2">connection</span>
+    <span class="s1">except </span><span class="s2">Error </span><span class="s1">as </span><span class="s2">e</span><span class="s3">:</span>
+        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Error while connecting to MySQL:&quot;</span><span class="s3">, </span><span class="s2">e</span><span class="s3">)</span>
+        <span class="s1">return None</span>
+
+<span class="s2">CREATE DATABASE IF NOT EXISTS mydb;</span>
+<span class="s2">USE mydb;</span>
+
+<span class="s2">CREATE TABLE IF NOT EXISTS students </span><span class="s3">(</span>
+    <span class="s2">id INT AUTO_INCREMENT PRIMARY KEY</span><span class="s3">,</span>
+    <span class="s2">name VARCHAR</span><span class="s3">(</span><span class="s4">100</span><span class="s3">) </span><span class="s2">NOT NULL</span><span class="s3">,</span>
+    <span class="s2">course VARCHAR</span><span class="s3">(</span><span class="s4">100</span><span class="s3">) </span><span class="s2">NOT NULL</span><span class="s3">,</span>
+    <span class="s2">marks DECIMAL</span><span class="s3">(</span><span class="s4">5</span><span class="s3">, </span><span class="s4">2</span><span class="s3">) </span><span class="s2">NOT NULL</span>
+<span class="s3">)</span><span class="s2">;</span>
+
+<span class="s2">cd C</span><span class="s3">:</span><span class="s2">\Users\Student\PyCharmMiscProject</span>
+<span class="s2">notepad StudentDbConnection</span><span class="s3">.</span><span class="s2">py</span>
+
+
+<span class="s1">import </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector</span>
+<span class="s1">from </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector </span><span class="s1">import </span><span class="s2">Error</span>
+
+
+<span class="s1">def </span><span class="s2">get_connection</span><span class="s3">():</span>
+    <span class="s5">&quot;&quot;&quot; 
+    Creates and returns a MySQL database connection for the Student module. 
+    Update host, user, password, and database as per your setup. 
+    &quot;&quot;&quot;</span>
+    <span class="s1">try</span><span class="s3">:</span>
+        <span class="s2">connection </span><span class="s3">= </span><span class="s2">mysql</span><span class="s3">.</span><span class="s2">connector</span><span class="s3">.</span><span class="s2">connect</span><span class="s3">(</span>
+            <span class="s2">host</span><span class="s3">=</span><span class="s0">&quot;localhost&quot;</span><span class="s3">,</span>
+            <span class="s2">user</span><span class="s3">=</span><span class="s0">&quot;root&quot;</span><span class="s3">,</span>
+            <span class="s2">password</span><span class="s3">=</span><span class="s0">&quot;Password123&quot;</span><span class="s3">,</span>
+            <span class="s2">database</span><span class="s3">=</span><span class="s0">&quot;mydb&quot;</span>
+        <span class="s3">)</span>
+        <span class="s1">if </span><span class="s2">connection</span><span class="s3">.</span><span class="s2">is_connected</span><span class="s3">():</span>
+            <span class="s1">return </span><span class="s2">connection</span>
+    <span class="s1">except </span><span class="s2">Error </span><span class="s1">as </span><span class="s2">e</span><span class="s3">:</span>
+        <span class="s2">print</span><span class="s3">(</span><span class="s0">&quot;Error while connecting to MySQL:&quot;</span><span class="s3">, </span><span class="s2">e</span><span class="s3">)</span>
+        <span class="s1">return None </span>
+
+<span class="s2">CREATE DATABASE IF NOT EXISTS mydb;</span>
+<span class="s2">USE mydb;</span>
+
+<span class="s2">CREATE TABLE IF NOT EXISTS students </span><span class="s3">(</span>
+    <span class="s2">id INT AUTO_INCREMENT PRIMARY KEY</span><span class="s3">,</span>
+    <span class="s2">name VARCHAR</span><span class="s3">(</span><span class="s4">100</span><span class="s3">) </span><span class="s2">NOT NULL</span><span class="s3">,</span>
+    <span class="s2">course VARCHAR</span><span class="s3">(</span><span class="s4">100</span><span class="s3">) </span><span class="s2">NOT NULL</span><span class="s3">,</span>
+    <span class="s2">marks DECIMAL</span><span class="s3">(</span><span class="s4">5</span><span class="s3">, </span><span class="s4">2</span><span class="s3">) </span><span class="s2">NOT NULL</span>
+<span class="s3">)</span><span class="s2">;</span>
+
+<span class="s2">python StudentManagement</span><span class="s3">.</span><span class="s2">py</span>
+
+<span class="s2">type StudentDbConnection</span><span class="s3">.</span><span class="s2">py</span>
+
+<span class="s2">python StudentManagement</span><span class="s3">.</span><span class="s2">py </span><span class="s3">&gt; </span><span class="s2">output</span><span class="s3">.</span><span class="s2">txt </span><span class="s4">2</span><span class="s3">&gt;&amp;</span><span class="s4">1</span>
+
+
+<span class="s2">python main</span><span class="s3">.</span><span class="s2">py</span>
+
+
+
+
+<span class="s2">net start MySQL80</span>
+<span class="s2">tasklist </span><span class="s3">| </span><span class="s2">findstr mysqld</span>
+<span class="s2">cd C</span><span class="s3">:</span><span class="s2">\Users\Student\PyCharmMiscProject</span>
+<span class="s0">&quot;C:\Program Files\MySQL\MySQL Server 8.0</span><span class="s1">\b</span><span class="s0">in\mysql.exe&quot; </span><span class="s3">-</span><span class="s2">u root </span><span class="s3">-</span><span class="s2">p </span><span class="s3">&lt; </span><span class="s2">employee</span><span class="s3">.</span><span class="s2">sql</span>
+<span class="s2">cd C</span><span class="s3">:</span><span class="s2">\Users\Student\PyCharmMiscProject</span>
+<span class="s3">.</span><span class="s2">venv\Scripts\activate</span>
+<span class="s2">pip install mysql</span><span class="s3">-</span><span class="s2">connector</span><span class="s3">-</span><span class="s2">python</span>
+<span class="s2">python main</span><span class="s3">.</span><span class="s2">py</span></pre>
+</body>
+</html>

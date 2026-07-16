@@ -1,0 +1,163 @@
+<html>
+<head>
+<title>EmployeeManagement.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+EmployeeManagement.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">DbConnection </span><span class="s0">import </span><span class="s1">get_connection</span>
+
+<span class="s0">while True</span><span class="s2">:</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">===== Employee Management =====&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;1. Add Employee&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;2. Display Employees&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;3. Update Employee&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;4. Delete Employee&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;5. Search Employee&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;6. Reverse List&quot;</span><span class="s2">)</span>
+    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;7. Exit&quot;</span><span class="s2">)</span>
+
+    <span class="s1">choice </span><span class="s2">= </span><span class="s1">int</span><span class="s2">(</span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter your choice (1-7): &quot;</span><span class="s2">))</span>
+
+    <span class="s1">match choice</span><span class="s2">:</span>
+
+        <span class="s1">case </span><span class="s4">1</span><span class="s2">:</span>
+            <span class="s1">name </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee name: &quot;</span><span class="s2">)</span>
+            <span class="s1">salary </span><span class="s2">= </span><span class="s1">float</span><span class="s2">(</span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee salary: &quot;</span><span class="s2">))</span>
+            <span class="s1">dept </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee department: &quot;</span><span class="s2">)</span>
+
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span>
+                    <span class="s3">&quot;INSERT INTO employees (name, salary, department) VALUES (%s, %s, %s)&quot;</span><span class="s2">,</span>
+                    <span class="s2">(</span><span class="s1">name</span><span class="s2">, </span><span class="s1">salary</span><span class="s2">, </span><span class="s1">dept</span><span class="s2">)</span>
+                <span class="s2">)</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee added successfully.&quot;</span><span class="s2">)</span>
+
+
+        <span class="s1">case </span><span class="s4">2</span><span class="s2">:</span>
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">(</span><span class="s1">dictionary</span><span class="s2">=</span><span class="s0">True</span><span class="s2">)</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM employees&quot;</span><span class="s2">)</span>
+                <span class="s1">rows </span><span class="s2">= </span><span class="s1">cursor</span><span class="s2">.</span><span class="s1">fetchall</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+
+                <span class="s0">if </span><span class="s1">len</span><span class="s2">(</span><span class="s1">rows</span><span class="s2">) == </span><span class="s4">0</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;No employees found.&quot;</span><span class="s2">)</span>
+                <span class="s0">else</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">Employee List:&quot;</span><span class="s2">)</span>
+                    <span class="s0">for </span><span class="s1">emp </span><span class="s0">in </span><span class="s1">rows</span><span class="s2">:</span>
+                        <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;----------------&quot;</span><span class="s2">)</span>
+                        <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Name:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;name&quot;</span><span class="s2">])</span>
+                        <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Salary:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;salary&quot;</span><span class="s2">])</span>
+                        <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Department:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;department&quot;</span><span class="s2">])</span>
+
+
+        <span class="s1">case </span><span class="s4">3</span><span class="s2">:</span>
+            <span class="s1">old_name </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee name to update: &quot;</span><span class="s2">)</span>
+
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM employees WHERE name = %s&quot;</span><span class="s2">, (</span><span class="s1">old_name</span><span class="s2">,))</span>
+                <span class="s1">result </span><span class="s2">= </span><span class="s1">cursor</span><span class="s2">.</span><span class="s1">fetchone</span><span class="s2">()</span>
+
+                <span class="s0">if </span><span class="s1">result</span><span class="s2">:</span>
+                    <span class="s1">new_name </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter new name: &quot;</span><span class="s2">)</span>
+                    <span class="s1">new_salary </span><span class="s2">= </span><span class="s1">float</span><span class="s2">(</span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter new salary: &quot;</span><span class="s2">))</span>
+                    <span class="s1">new_dept </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter new department: &quot;</span><span class="s2">)</span>
+
+                    <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span>
+                        <span class="s3">&quot;UPDATE employees SET name = %s, salary = %s, department = %s WHERE name = %s&quot;</span><span class="s2">,</span>
+                        <span class="s2">(</span><span class="s1">new_name</span><span class="s2">, </span><span class="s1">new_salary</span><span class="s2">, </span><span class="s1">new_dept</span><span class="s2">, </span><span class="s1">old_name</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+                    <span class="s1">conn</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">()</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee updated successfully.&quot;</span><span class="s2">)</span>
+                <span class="s0">else</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee not found.&quot;</span><span class="s2">)</span>
+
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+
+
+        <span class="s1">case </span><span class="s4">4</span><span class="s2">:</span>
+            <span class="s1">name </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee name to delete: &quot;</span><span class="s2">)</span>
+
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM employees WHERE name = %s&quot;</span><span class="s2">, (</span><span class="s1">name</span><span class="s2">,))</span>
+                <span class="s1">result </span><span class="s2">= </span><span class="s1">cursor</span><span class="s2">.</span><span class="s1">fetchone</span><span class="s2">()</span>
+
+                <span class="s0">if </span><span class="s1">result</span><span class="s2">:</span>
+                    <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;DELETE FROM employees WHERE name = %s&quot;</span><span class="s2">, (</span><span class="s1">name</span><span class="s2">,))</span>
+                    <span class="s1">conn</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">()</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee deleted successfully.&quot;</span><span class="s2">)</span>
+                <span class="s0">else</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee not found.&quot;</span><span class="s2">)</span>
+
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+
+
+        <span class="s1">case </span><span class="s4">5</span><span class="s2">:</span>
+            <span class="s1">name </span><span class="s2">= </span><span class="s1">input</span><span class="s2">(</span><span class="s3">&quot;Enter employee name to search: &quot;</span><span class="s2">)</span>
+
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">(</span><span class="s1">dictionary</span><span class="s2">=</span><span class="s0">True</span><span class="s2">)</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM employees WHERE name = %s&quot;</span><span class="s2">, (</span><span class="s1">name</span><span class="s2">,))</span>
+                <span class="s1">emp </span><span class="s2">= </span><span class="s1">cursor</span><span class="s2">.</span><span class="s1">fetchone</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+
+                <span class="s0">if </span><span class="s1">emp</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">Employee Found:&quot;</span><span class="s2">)</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Name:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;name&quot;</span><span class="s2">])</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Salary:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;salary&quot;</span><span class="s2">])</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Department:&quot;</span><span class="s2">, </span><span class="s1">emp</span><span class="s2">[</span><span class="s3">&quot;department&quot;</span><span class="s2">])</span>
+                <span class="s0">else</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Employee not found.&quot;</span><span class="s2">)</span>
+
+
+        <span class="s1">case </span><span class="s4">6</span><span class="s2">:</span>
+            <span class="s1">conn </span><span class="s2">= </span><span class="s1">get_connection</span><span class="s2">()</span>
+            <span class="s0">if </span><span class="s1">conn</span><span class="s2">:</span>
+                <span class="s1">cursor </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">cursor</span><span class="s2">(</span><span class="s1">dictionary</span><span class="s2">=</span><span class="s0">True</span><span class="s2">)</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">execute</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM employees ORDER BY id DESC&quot;</span><span class="s2">)</span>
+                <span class="s1">rows </span><span class="s2">= </span><span class="s1">cursor</span><span class="s2">.</span><span class="s1">fetchall</span><span class="s2">()</span>
+                <span class="s1">cursor</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+
+                <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">Employees in Reverse Order:&quot;</span><span class="s2">)</span>
+                <span class="s0">for </span><span class="s1">emp </span><span class="s0">in </span><span class="s1">rows</span><span class="s2">:</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;----------------&quot;</span><span class="s2">)</span>
+                    <span class="s1">print</span><span class="s2">(</span><span class="s1">emp</span><span class="s2">)</span>
+
+
+        <span class="s1">case </span><span class="s4">7</span><span class="s2">:</span>
+            <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Exiting program...&quot;</span><span class="s2">)</span>
+            <span class="s0">break</span>
+
+
+        <span class="s1">case _</span><span class="s2">:</span>
+            <span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Invalid choice. Please enter a number between 1 and 7.&quot;</span><span class="s2">)</span></pre>
+</body>
+</html>

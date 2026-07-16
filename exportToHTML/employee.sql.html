@@ -1,0 +1,30 @@
+<html>
+<head>
+<title>employee.sql</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #c77dbb; font-style: italic;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+employee.sql</font>
+</center></td></tr></table>
+<pre><span class="s0">CREATE DATABASE IF NOT EXISTS </span><span class="s2">mydb;</span>
+<span class="s0">USE </span><span class="s2">mydb;</span>
+
+<span class="s0">CREATE TABLE IF NOT EXISTS </span><span class="s2">employees (</span>
+    <span class="s0">id </span><span class="s3">INT </span><span class="s2">AUTO_INCREMENT </span><span class="s0">PRIMARY KEY</span><span class="s2">,</span>
+    <span class="s0">name </span><span class="s3">VARCHAR</span><span class="s2">(</span><span class="s4">100</span><span class="s2">) </span><span class="s0">NOT NULL</span><span class="s2">,</span>
+    <span class="s2">salary </span><span class="s3">DECIMAL</span><span class="s2">(</span><span class="s4">10</span><span class="s2">, </span><span class="s4">2</span><span class="s2">) </span><span class="s0">NOT NULL</span><span class="s2">,</span>
+    <span class="s2">department </span><span class="s3">VARCHAR</span><span class="s2">(</span><span class="s4">100</span><span class="s2">) </span><span class="s0">NOT NULL</span>
+<span class="s2">);</span>
+</pre>
+</body>
+</html>
